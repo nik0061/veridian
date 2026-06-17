@@ -1,0 +1,30 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /c/Users/vmuser/Documents/Claude-Code/veridian/hooks/veridian_pre_tool.sh",
+            "timeout": 10,
+            "statusMessage": "VERIDIAN: checking tool call..."
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /c/Users/vmuser/Documents/Claude-Code/veridian/hooks/veridian_post_tool.sh",
+            "timeout": 5,
+            "async": true
+          }
+        ]
+      }
+    ]
+  }
+}
